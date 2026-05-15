@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Landing Page da Turma | Mentoria Dev</title>
+
+  <!-- 
+    Nesta primeira aula, o CSS ainda será desenvolvido pelos alunos.
+    Futuramente, vamos mover os estilos para:
+    src/styles/style.css
+  -->
+
+  <style>
+    /*
+      Estilo temporário apenas para a página não ficar totalmente sem aparência.
+      Na atividade prática, os alunos deverão melhorar este CSS.
+    */
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+
+    header,
+    main,
+    footer {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    header {
+      text-align: center;
+      padding-top: 64px;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-top: 48px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .subtitulo {
+      color: #cbd5e1;
+      font-size: 18px;
+    }
+
+    .banner {
+      background-color: #1e293b;
+      border-radius: 16px;
+      padding: 32px;
+      margin-top: 32px;
+    }
+
+    .grid-alunos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .card-aluno {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card-aluno img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #38bdf8;
+    }
+
+    .card-aluno h3 {
+      margin-bottom: 4px;
+    }
+
+    .usuario-github {
+      color: #38bdf8;
+      font-size: 14px;
+    }
+
+    .lista-tecnologias {
+      padding-left: 20px;
+    }
+
+    .botao-github {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 16px;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .botao-github:hover {
+      background-color: #1d4ed8;
+    }
+
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      border-top: 1px solid #334155;
+      margin-top: 48px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Landing Page da Turma</h1>
+
+    <p class="subtitulo">
+      Projeto inaugural da Mentoria Dev: aprendendo GitHub, Git, HTML, API e colaboração.
+    </p>
+
+    <div class="banner">
+      <h2>Bem-vindos à jornada!</h2>
+
+      <p>
+        Esta página será construída colaborativamente por todos os alunos da turma.
+        Cada participante deverá adicionar seu próprio card com informações pessoais,
+        objetivo de aprendizado e perfil do GitHub.
+      </p>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="sobre-projeto">
+      <h2>Sobre o projeto</h2>
+
+      <p>
+        O objetivo desta landing page é praticar os primeiros conceitos essenciais
+        para qualquer pessoa que deseja iniciar na área de desenvolvimento.
+      </p>
+
+      <p>
+        Durante esta atividade, vamos trabalhar com criação de conta no GitHub,
+        configuração de chave SSH, fork de repositório, edição de HTML, commits,
+        push e abertura de Pull Request.
+      </p>
+    </section>
+
+    <section id="objetivos">
+      <h2>Objetivos da aula</h2>
+
+      <ul>
+        <li>Criar uma conta no GitHub.</li>
+        <li>Configurar o Git na máquina local.</li>
+        <li>Criar e configurar uma chave SSH.</li>
+        <li>Fazer fork do projeto principal.</li>
+        <li>Clonar o repositório usando SSH.</li>
+        <li>Adicionar um card pessoal no HTML.</li>
+        <li>Consumir a API pública do GitHub usando fetch.</li>
+        <li>Fazer commit e push das alterações.</li>
+        <li>Abrir um Pull Request.</li>
+      </ul>
+    </section>
+
+    <section id="alunos">
+      <h2>Alunos da turma</h2>
+
+      <p>
+        Cada aluno deverá adicionar seu próprio card abaixo.
+      </p>
+
+      <div class="grid-alunos">
+
+        <!-- 
+          =========================================================
+          MODELO 1 — CARD MANUAL
+          =========================================================
+
+          Este modelo pode ser copiado pelos alunos.
+          Eles devem alterar as informações para seus próprios dados.
+        -->
+
+        <article class="card-aluno">
+          <img 
+            src="https://github.com/github.png" 
+            alt="Foto de perfil do aluno no GitHub"
+          >
+
+          <h3>Nome do Aluno</h3>
+
+          <p class="usuario-github">@usuario-github</p>
+
+          <p>
+            Estou iniciando minha jornada na tecnologia e quero aprender
+            desenvolvimento web para criar projetos reais.
+          </p>
+
+          <h4>Quero aprender:</h4>
+
+          <ul class="lista-tecnologias">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>React</li>
+          </ul>
+
+          <a 
+            href="https://github.com/github" 
+            target="_blank" 
+            class="botao-github"
+          >
+            Ver GitHub
+          </a>
+        </article>
+
+        <!-- 
+          =========================================================
+          MODELO 2 — CARD COM FOTO VINDO DA API DO GITHUB
+          =========================================================
+
+          Este card será preenchido usando JavaScript com fetch.
+          O JavaScript está no final do próprio HTML, conforme combinado
+          para a aula inaugural.
+        -->
+
+        <article class="card-aluno" id="card-github-api">
+          <img 
+            id="foto-github-api" 
+            src="https://github.com/github.png" 
+            alt="Foto carregada pela API do GitHub"
+          >
+
+          <h3 id="nome-github-api">Carregando nome...</h3>
+
+          <p class="usuario-github" id="usuario-github-api">
+            @carregando
+          </p>
+
+          <p id="bio-github-api">
+            Carregando biografia do GitHub...
+          </p>
+
+          <h4>Quero aprender:</h4>
+
+          <ul class="lista-tecnologias">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Git e GitHub</li>
+          </ul>
+
+          <a 
+            href="#" 
+            target="_blank" 
+            class="botao-github"
+            id="link-github-api"
+          >
+            Ver GitHub
+          </a>
+        </article>
+
+        <!-- 
+          =========================================================
+          ÁREA DOS ALUNOS
+          =========================================================
+
+          Cada aluno deverá copiar o card manual e colar abaixo.
+          Depois deve trocar as informações.
+        -->
+
+        <!-- COLE SEU CARD ABAIXO DESTA LINHA -->
+
+      </div>
+    </section>
+
+    <section id="como-contribuir">
+      <h2>Como contribuir com o projeto</h2>
+
+      <ol>
+        <li>Faça um fork do repositório principal.</li>
+        <li>Clone o seu fork usando SSH.</li>
+        <li>Crie uma branch com seu nome.</li>
+        <li>Adicione seu card no arquivo index.html.</li>
+        <li>Faça commit das alterações.</li>
+        <li>Envie para o GitHub com push.</li>
+        <li>Abra um Pull Request.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      Projeto desenvolvido na Mentoria Dev — Aula Inaugural.
+    </p>
+  </footer>
+
+  <!-- 
+    =========================================================
+    JAVASCRIPT DA AULA INAUGURAL
+    =========================================================
+
+    Nesta primeira aula, o JavaScript ficará dentro do HTML.
+
+    Nas próximas aulas, vamos mover este código para:
+
+    src/scripts/main.js
+  -->
+
+  <script>
+    /*
+      Exemplo de uso da API pública do GitHub.
+
+      A API abaixo retorna dados públicos de um usuário do GitHub:
+
+      https://api.github.com/users/NOME_DO_USUARIO
+
+      Exemplo:
+      https://api.github.com/users/octocat
+    */
+
+    const usuarioGithub = "octocat";
+
+    const urlApiGithub = `https://api.github.com/users/${usuarioGithub}`;
+
+    fetch(urlApiGithub)
+      .then(function (resposta) {
+        return resposta.json();
+      })
+      .then(function (dados) {
+        console.log("Dados recebidos da API do GitHub:", dados);
+
+        const foto = document.getElementById("foto-github-api");
+        const nome = document.getElementById("nome-github-api");
+        const usuario = document.getElementById("usuario-github-api");
+        const bio = document.getElementById("bio-github-api");
+        const link = document.getElementById("link-github-api");
+
+        foto.src = dados.avatar_url;
+        foto.alt = `Foto de perfil de ${dados.login}`;
+
+        nome.textContent = dados.name || "Nome não informado";
+        usuario.textContent = `@${dados.login}`;
+        bio.textContent = dados.bio || "Este usuário ainda não possui biografia no GitHub.";
+
+        link.href = dados.html_url;
+      })
+      .catch(function (erro) {
+        console.error("Erro ao buscar dados do GitHub:", erro);
+
+        const nome = document.getElementById("nome-github-api");
+        const bio = document.getElementById("bio-github-api");
+
+        nome.textContent = "Erro ao carregar usuário";
+        bio.textContent = "Não foi possível carregar os dados da API do GitHub.";
+      });
+  </script>
+
+</body>
+</html>
